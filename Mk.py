@@ -529,4 +529,29 @@ class VentanaLoteTiendas(QMainWindow):
         )
 
     def exportar_csv(self):
+        if not self.resultados:
+            return
+
+        ruta, _ = QFileDialog.getSaveFileName(
+            self,
+            "Guardar CSV unificado",
+            "resultados_lote_tiendas.csv",
+            "Archivos CSV (*.csv)",
+        )
+        if not ruta:
+            return
+
+        with open(ruta, mode="w", newline="", encoding="utf-8-sig") as f:
+            escritor = csv.DictWriter(f, fieldnames=["tienda", "titulo", "precio", "extra"])
+            escritor.writeheader()
+            escritor.writerows(self.resultados)
+
+        QMessageBox.information(self, "Exportado", f"Resultados guardados en:\n{ruta}")
+
+
+if __name__ == "__main__":
+    app = QApplication(sys.argv)
+    ventana = VentanaLoteTiendas()
+    ventana.show()
+    sys.exit(app.exec())
      
